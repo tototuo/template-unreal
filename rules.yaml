@@ -314,6 +314,28 @@ features:
           - source: "module/Source/moduleimpl/Private/Tests/implementationfixture.cpp.tpl"
             target: "Private/Tests/{{Camel .Module.Name}}{{Camel .Interface.Name}}ImplFixture.cpp"
             preserve: true
+  - name: viewmodel
+    requires:
+      - api
+    scopes:
+      - match: interface
+        prefix: "{{Camel .Module.Name}}/Source/{{Camel .Module.Name}}ViewModels/"
+        documents:
+          - source: "module/Source/moduleviewmodels/Public/viewmodel.h.tpl"
+            target: "Public/{{Camel .Module.Name}}{{Camel .Interface.Name}}ViewModel.h"
+          - source: "module/Source/moduleviewmodels/Private/viewmodel.cpp.tpl"
+            target: "Private/{{Camel .Module.Name}}{{Camel .Interface.Name}}ViewModel.cpp"
+      - match: module
+        prefix: "{{Camel .Module.Name}}/Source/{{Camel .Module.Name}}ViewModels/"
+        documents:
+          - source: "module/Source/moduleviewmodels/moduleviewmodels.Build.cs.tpl"
+            target: "{{Camel .Module.Name}}ViewModels.Build.cs"
+          - source: "module/Source/moduleviewmodels/Private/moduleviewmodels.cpp.tpl"
+            target: "Private/{{Camel .Module.Name}}ViewModels.cpp"
+          - source: "module/Source/moduleviewmodels/Public/viewmodelfactory.h.tpl"
+            target: "Public/{{Camel .Module.Name}}ViewModelFactory.h"
+          - source: "module/Source/moduleviewmodels/Private/viewmodelfactory.cpp.tpl"
+            target: "Private/{{Camel .Module.Name}}ViewModelFactory.cpp"
   - name: plugin
     scopes:
       - match: system

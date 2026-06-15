@@ -45,6 +45,13 @@
 			"LoadingPhase": "default"
 		},
 {{- end }}
+{{- if and .Features.viewmodel (len .Module.Interfaces) }}
+		{
+			"Name": "{{$ModuleName}}ViewModels",
+			"Type": "Runtime",
+			"LoadingPhase": "default"
+		},
+{{- end }}
 {{- if and .Features.monitor (len .Module.Interfaces) }}
 		{
 			"Name": "{{$ModuleName}}Monitor",
@@ -80,20 +87,31 @@
 			"PlatformAllowList" : [ "Win64", "Mac", "Linux" ]
 		}
 	]
-{{- if or .Features.apigear .Module.Imports }},
+{{- if or .Features.apigear .Module.Imports .Features.viewmodel }},
 	"Plugins": [
+		{{- $needComma := false }}
 		{{- if .Features.apigear }}
 		{
 			"Name": "ApiGear",
 			"Enabled": true
-		}{{- if .Module.Imports }}, {{- end}}
+		}
+		{{- $needComma = true }}
+		{{- end }}
+		{{- if .Features.viewmodel }}
+		{{- if $needComma }},{{ end }}
+		{
+			"Name": "ModelViewViewModel",
+			"Enabled": true
+		}
+		{{- $needComma = true }}
 		{{- end }}
 		{{- range $idx, $elem := .Module.Imports }}
-		{{- if $idx}}, {{ end }}
+		{{- if $needComma }},{{ end }}
 		{
 			"Name": "{{Camel .Name}}",
 			"Enabled": true
 		}
+		{{- $needComma = true }}
 		{{- end }}
 	]
 {{- end }}
